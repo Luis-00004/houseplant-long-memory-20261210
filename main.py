@@ -22,6 +22,11 @@ def validate(line):
         raise ValueError("line must be 1-200 characters, got %d" % len(line))
     if not line.endswith("."):
         raise ValueError("line must end with '.'")
+    if sum(line.count(t) for t in ".!?") != 1:
+        raise ValueError("line must contain exactly one sentence-terminating character (. ! ?)")
+    import unicodedata
+    if any(unicodedata.category(ch) == "Cc" for ch in line):
+        raise ValueError("line must not contain control characters")
     return True
 
 
